@@ -59,7 +59,7 @@ async def test_deploy_and_relate(ops_test: OpsTest, charm) -> None:
             ops_test.model.deploy(
                 charm,
                 application_name=MYSQL_ROUTER_APP_NAME,
-                base="ubuntu@24.04",
+                base="ubuntu@26.04",
                 resources=mysqlrouter_resources,
                 num_units=1,
                 trust=True,
@@ -75,7 +75,7 @@ async def test_deploy_and_relate(ops_test: OpsTest, charm) -> None:
                 TEST_APP_NAME,
                 application_name=TEST_APP_NAME,
                 channel="latest/edge",
-                base="ubuntu@24.04",
+                base="ubuntu@26.04",
             ),
         )
 

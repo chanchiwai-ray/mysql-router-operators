@@ -52,20 +52,20 @@ async def test_deploy_edge(ops_test: OpsTest) -> None:
             config={"profile": "testing"},
             base="ubuntu@24.04",
             num_units=1,
-            trust=True,  # Necessary after a6f1f01: Fix/endpoints as k8s services (#142)
+            trust=True,
         ),
         ops_test.model.deploy(
             MYSQL_ROUTER_APP_NAME,
             application_name=MYSQL_ROUTER_APP_NAME,
             num_units=3,
             channel="8.4/edge",
-            base="ubuntu@24.04",
+            base="ubuntu@26.04",
         ),
         ops_test.model.deploy(
             APPLICATION_APP_NAME,
             channel="latest/edge",
             application_name=APPLICATION_APP_NAME,
-            base="ubuntu@24.04",
+            base="ubuntu@26.04",
             num_units=1,
         ),
     )
