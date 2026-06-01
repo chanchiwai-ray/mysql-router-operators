@@ -19,6 +19,7 @@ import functools
 import json
 import logging
 import socket
+import ssl
 
 import charm_refresh
 import common.abstract_charm
@@ -46,6 +47,21 @@ import rock
 logger = logging.getLogger(__name__)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("httpcore").setLevel(logging.WARNING)
+
+
+# TODO: Remove when https://github.com/canonical/microk8s/issues/4864 gets solved
+#     This monkey-patching is required in order to deploy in microk8s envs
+#     while building for Ubuntu 26.04 (shipping with Python 3.14 by default),
+#     given how Python 3.13+ got more strict about SSL verifications.
+if hasattr(ssl, "VERIFY_X509_STRICT"):
+    _orig_create_default_context = ssl.create_default_context
+
+    def _patched_create_default_context(*a, **kw):
+        ctx = _orig_create_default_context(*a, **kw)
+        ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+        return ctx
+
+    ssl.create_default_context = _patched_create_default_context
 
 
 class _ServiceType(enum.Enum):
